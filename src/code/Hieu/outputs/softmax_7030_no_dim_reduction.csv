@@ -1,0 +1,2 @@
+﻿Kich_ban,File_dau_vao,Train_Mau,Test_Mau,So_dac_trung,Train_Accuracy,Test_Accuracy,Chenh_lech_Acc,Macro_F1,F1_Thap,F1_Trung_binh,F1_Cao
+7:3_khong_giam_chieu,X_train70_scaled.csv,11181,4792,167,0.7322,0.7318,0.0004,0.7308,0.7926,0.6195,0.7803

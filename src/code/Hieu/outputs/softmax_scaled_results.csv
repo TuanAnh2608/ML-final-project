@@ -1,0 +1,4 @@
+﻿Kich_ban,Train_Mau,Test_Mau,So_dac_trung,Train_Accuracy,Test_Accuracy,Chenh_lech_Acc,Macro_F1,F1_Thap,F1_Trung_binh,F1_Cao
+6:4_scaled,9583,6390,167,0.7355,0.7261,0.0093,0.7254,0.7849,0.6127,0.7785
+7:3_scaled,11181,4792,167,0.7322,0.7318,0.0004,0.7308,0.7926,0.6195,0.7803
+8:2_scaled,12778,3195,167,0.7342,0.7321,0.0021,0.7312,0.7926,0.6215,0.7795

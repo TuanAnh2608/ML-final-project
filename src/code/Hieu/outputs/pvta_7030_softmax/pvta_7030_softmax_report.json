@@ -1,0 +1,61 @@
+{
+  "70:30_PVTA_no_dim_red": {
+    "n_features": 262,
+    "train_accuracy": 0.7394687416152401,
+    "test_accuracy": 0.7297579298831386,
+    "gap": 0.009710811732101532,
+    "macro_f1": 0.728559963468029,
+    "weighted_f1": 0.7285730497856056,
+    "confusion_matrix": [
+      [
+        1287,
+        276,
+        35
+      ],
+      [
+        320,
+        959,
+        318
+      ],
+      [
+        48,
+        298,
+        1251
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.777643504531722,
+        "recall": 0.8053817271589487,
+        "f1-score": 0.7912695972948048,
+        "support": 1598.0
+      },
+      "Trung binh": {
+        "precision": 0.6255707762557078,
+        "recall": 0.6005009392611146,
+        "f1-score": 0.612779552715655,
+        "support": 1597.0
+      },
+      "Cao": {
+        "precision": 0.779925187032419,
+        "recall": 0.7833437695679399,
+        "f1-score": 0.781630740393627,
+        "support": 1597.0
+      },
+      "accuracy": 0.7297579298831386,
+      "macro avg": {
+        "precision": 0.7277131559399496,
+        "recall": 0.7297421453293343,
+        "f1-score": 0.728559963468029,
+        "support": 4792.0
+      },
+      "weighted avg": {
+        "precision": 0.7277235754617759,
+        "recall": 0.7297579298831386,
+        "f1-score": 0.7285730497856056,
+        "support": 4792.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7776    0.8054    0.7913      1598\n  Trung binh     0.6256    0.6005    0.6128      1597\n         Cao     0.7799    0.7833    0.7816      1597\n\n    accuracy                         0.7298      4792\n   macro avg     0.7277    0.7297    0.7286      4792\nweighted avg     0.7277    0.7298    0.7286      4792\n"
+  }
+}
