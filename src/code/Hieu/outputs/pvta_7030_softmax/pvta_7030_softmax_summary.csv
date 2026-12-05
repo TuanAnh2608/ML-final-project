@@ -1,0 +1,2 @@
+Kich_ban,Train_Mau,Test_Mau,So_dac_trung,Train_Accuracy,Test_Accuracy,Chenh_lech_Acc,Macro_F1,Weighted_F1,F1_Thap,F1_Trung_binh,F1_Cao
+70:30_PVTA_no_dim_red,11181,4792,262,0.7395,0.7298,0.0097,0.7286,0.7286,0.7913,0.6128,0.7816

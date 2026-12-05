@@ -1,0 +1,57 @@
+{
+  "7:3_khong_giam_chieu": {
+    "source_file": "X_train70_scaled.csv",
+    "already_scaled": true,
+    "confusion_matrix": [
+      [
+        1292,
+        267,
+        39
+      ],
+      [
+        318,
+        972,
+        307
+      ],
+      [
+        52,
+        302,
+        1243
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7773766546329723,
+        "recall": 0.8085106382978723,
+        "f1-score": 0.7926380368098159,
+        "support": 1598.0
+      },
+      "Trung binh": {
+        "precision": 0.6307592472420506,
+        "recall": 0.6086412022542267,
+        "f1-score": 0.6195028680688337,
+        "support": 1597.0
+      },
+      "Cao": {
+        "precision": 0.7822529893014475,
+        "recall": 0.778334376956794,
+        "f1-score": 0.7802887633396108,
+        "support": 1597.0
+      },
+      "accuracy": 0.7318447412353923,
+      "macro avg": {
+        "precision": 0.7301296303921568,
+        "recall": 0.731828739169631,
+        "f1-score": 0.7308098894060868,
+        "support": 4792.0
+      },
+      "weighted avg": {
+        "precision": 0.7301394899548115,
+        "recall": 0.7318447412353923,
+        "f1-score": 0.7308227917740759,
+        "support": 4792.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7774    0.8085    0.7926      1598\n  Trung binh     0.6308    0.6086    0.6195      1597\n         Cao     0.7823    0.7783    0.7803      1597\n\n    accuracy                         0.7318      4792\n   macro avg     0.7301    0.7318    0.7308      4792\nweighted avg     0.7301    0.7318    0.7308      4792\n"
+  }
+}

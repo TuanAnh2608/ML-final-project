@@ -1,0 +1,161 @@
+{
+  "6:4": {
+    "confusion_matrix": [
+      [
+        1695,
+        386,
+        51
+      ],
+      [
+        421,
+        1288,
+        420
+      ],
+      [
+        71,
+        401,
+        1657
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7750342935528121,
+        "recall": 0.7950281425891182,
+        "f1-score": 0.7849039129428108,
+        "support": 2132.0
+      },
+      "Trung binh": {
+        "precision": 0.620722891566265,
+        "recall": 0.6049788633161108,
+        "f1-score": 0.6127497621313035,
+        "support": 2129.0
+      },
+      "Cao": {
+        "precision": 0.7786654135338346,
+        "recall": 0.7782996712071395,
+        "f1-score": 0.778482499412732,
+        "support": 2129.0
+      },
+      "accuracy": 0.7261345852895149,
+      "macro avg": {
+        "precision": 0.7248075328843039,
+        "recall": 0.726102225704123,
+        "f1-score": 0.7253787248289488,
+        "support": 6390.0
+      },
+      "weighted avg": {
+        "precision": 0.7248311135231154,
+        "recall": 0.7261345852895149,
+        "f1-score": 0.7254066709266548,
+        "support": 6390.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7750    0.7950    0.7849      2132\n  Trung binh     0.6207    0.6050    0.6127      2129\n         Cao     0.7787    0.7783    0.7785      2129\n\n    accuracy                         0.7261      6390\n   macro avg     0.7248    0.7261    0.7254      6390\nweighted avg     0.7248    0.7261    0.7254      6390\n"
+  },
+  "7:3": {
+    "confusion_matrix": [
+      [
+        1292,
+        267,
+        39
+      ],
+      [
+        318,
+        972,
+        307
+      ],
+      [
+        52,
+        302,
+        1243
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7773766546329723,
+        "recall": 0.8085106382978723,
+        "f1-score": 0.7926380368098159,
+        "support": 1598.0
+      },
+      "Trung binh": {
+        "precision": 0.6307592472420506,
+        "recall": 0.6086412022542267,
+        "f1-score": 0.6195028680688337,
+        "support": 1597.0
+      },
+      "Cao": {
+        "precision": 0.7822529893014475,
+        "recall": 0.778334376956794,
+        "f1-score": 0.7802887633396108,
+        "support": 1597.0
+      },
+      "accuracy": 0.7318447412353923,
+      "macro avg": {
+        "precision": 0.7301296303921568,
+        "recall": 0.731828739169631,
+        "f1-score": 0.7308098894060868,
+        "support": 4792.0
+      },
+      "weighted avg": {
+        "precision": 0.7301394899548115,
+        "recall": 0.7318447412353923,
+        "f1-score": 0.7308227917740759,
+        "support": 4792.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7774    0.8085    0.7926      1598\n  Trung binh     0.6308    0.6086    0.6195      1597\n         Cao     0.7823    0.7783    0.7803      1597\n\n    accuracy                         0.7318      4792\n   macro avg     0.7301    0.7318    0.7308      4792\nweighted avg     0.7301    0.7318    0.7308      4792\n"
+  },
+  "8:2": {
+    "confusion_matrix": [
+      [
+        860,
+        180,
+        26
+      ],
+      [
+        208,
+        652,
+        204
+      ],
+      [
+        36,
+        202,
+        827
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7789855072463768,
+        "recall": 0.8067542213883677,
+        "f1-score": 0.7926267281105991,
+        "support": 1066.0
+      },
+      "Trung binh": {
+        "precision": 0.6305609284332688,
+        "recall": 0.6127819548872181,
+        "f1-score": 0.6215443279313632,
+        "support": 1064.0
+      },
+      "Cao": {
+        "precision": 0.78240302743614,
+        "recall": 0.7765258215962442,
+        "f1-score": 0.7794533459000943,
+        "support": 1065.0
+      },
+      "accuracy": 0.7320813771517997,
+      "macro avg": {
+        "precision": 0.7306498210385953,
+        "recall": 0.7320206659572767,
+        "f1-score": 0.7312081339806854,
+        "support": 3195.0
+      },
+      "weighted avg": {
+        "precision": 0.7306962763058295,
+        "recall": 0.7320813771517997,
+        "f1-score": 0.7312616808977994,
+        "support": 3195.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7790    0.8068    0.7926      1066\n  Trung binh     0.6306    0.6128    0.6215      1064\n         Cao     0.7824    0.7765    0.7795      1065\n\n    accuracy                         0.7321      3195\n   macro avg     0.7306    0.7320    0.7312      3195\nweighted avg     0.7307    0.7321    0.7313      3195\n"
+  }
+}
