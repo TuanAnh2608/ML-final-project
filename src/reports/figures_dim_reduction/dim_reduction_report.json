@@ -1,0 +1,125 @@
+{
+  "total_features": 167,
+  "pca_components_for_90_pct": 119,
+  "pca_components_for_95_pct": 134,
+  "pca_top6_variance_ratio": {
+    "PC1": 0.08295,
+    "PC2": 0.03335,
+    "PC3": 0.02871,
+    "PC4": 0.02346,
+    "PC5": 0.02023,
+    "PC6": 0.01807
+  },
+  "pca_top6_stats": {
+    "mean": {
+      "PC1": -0.0,
+      "PC2": -0.0,
+      "PC3": -0.0,
+      "PC4": 0.0,
+      "PC5": -0.0,
+      "PC6": -0.0
+    },
+    "std": {
+      "PC1": 3.7222,
+      "PC2": 2.3599,
+      "PC3": 2.1898,
+      "PC4": 1.9793,
+      "PC5": 1.8383,
+      "PC6": 1.7371
+    },
+    "min": {
+      "PC1": -7.4453,
+      "PC2": -5.6666,
+      "PC3": -7.1349,
+      "PC4": -6.4305,
+      "PC5": -7.2166,
+      "PC6": -5.8731
+    },
+    "50%": {
+      "PC1": -0.1617,
+      "PC2": -0.5104,
+      "PC3": -0.1452,
+      "PC4": -0.1087,
+      "PC5": 0.0142,
+      "PC6": -0.0313
+    },
+    "max": {
+      "PC1": 21.3806,
+      "PC2": 7.4379,
+      "PC3": 8.3082,
+      "PC4": 9.3062,
+      "PC5": 6.5254,
+      "PC6": 6.9392
+    }
+  },
+  "pca_top5_contributing_features": {
+    "PC1": {
+      "Plat_count": 0.22638,
+      "Web_count": 0.19329,
+      "DB_count": 0.19292,
+      "Lang_count": 0.18768,
+      "IDE_count": 0.17482
+    },
+    "PC2": {
+      "Lang_CSharp": 0.29785,
+      "Web_DotNet": 0.29351,
+      "IDE_VisualStudio": 0.28626,
+      "DB_SQL_Enterprise": 0.27671,
+      "OS_Windows": 0.27585
+    },
+    "PC3": {
+      "Lang_C": 0.20957,
+      "Lang_Cpp": 0.20155,
+      "Lang_Python": 0.17508,
+      "DevType_Full-stack": -0.16833,
+      "Lang_Bash_Shell": 0.16596
+    },
+    "PC4": {
+      "AI_count": 0.32536,
+      "AI_OpenAI_Reasoning": 0.24274,
+      "AI_OpenAI_Chat": 0.23739,
+      "AI_Gemini_Family": 0.23144,
+      "AI_OpenWeights_China": 0.21993
+    },
+    "PC5": {
+      "WorkExp": 0.31843,
+      "Age": 0.31552,
+      "YearsCode": 0.28674,
+      "Lang_C": -0.19168,
+      "Lang_Cpp": -0.18107
+    },
+    "PC6": {
+      "WorkExp": 0.28942,
+      "YearsCode": 0.28727,
+      "Age": 0.26797,
+      "Web_SpringBoot": -0.23058,
+      "IDE_IntelliJ": -0.19383
+    }
+  },
+  "lda_variance_ratio": {
+    "LD1": 0.89612,
+    "LD2": 0.10388
+  },
+  "lda_stats": {
+    "mean": {
+      "LD1": 0.0,
+      "LD2": 0.0
+    },
+    "std": {
+      "LD1": 1.6147,
+      "LD2": 1.0892
+    },
+    "min": {
+      "LD1": -4.1695,
+      "LD2": -3.2173
+    },
+    "50%": {
+      "LD1": -0.0644,
+      "LD2": 0.224
+    },
+    "max": {
+      "LD1": 4.3445,
+      "LD2": 2.6316
+    }
+  }
+}
