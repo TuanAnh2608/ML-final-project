@@ -1,3 +1,4 @@
+**Cập nhật cho bài giữa kỳ**
 # Mục tiêu
 
 - Bài toán chính là bài toán phân loại, các phương pháp dự kiến dùng: NB, logistic/softmax, svm.
