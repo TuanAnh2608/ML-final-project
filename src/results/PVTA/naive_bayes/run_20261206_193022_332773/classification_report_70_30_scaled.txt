@@ -1,0 +1,28 @@
+GaussianNB | Train 70% / Test 30% | Dữ liệu: Dữ liệu gốc (đã chuẩn hóa StandardScaler)
+Số dòng train: 11181; số dòng test: 4792; số đặc trưng: 167
+Thời gian huấn luyện (giây): 0.026951
+Thời gian dự đoán test (giây): 0.010258
+Train Accuracy: 0.627851 | Test Accuracy: 0.623539 | Chênh lệch (Train - Test): +0.004312
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TEST]
+              precision    recall  f1-score   support
+
+        Thấp     0.7067    0.7703    0.7371      1598
+  Trung bình     0.5857    0.2354    0.3359      1597
+         Cao     0.5735    0.8647    0.6896      1597
+
+    accuracy                         0.6235      4792
+   macro avg     0.6219    0.6235    0.5875      4792
+weighted avg     0.6220    0.6235    0.5876      4792
+
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TRAIN - KIỂM TRA OVERFIT / UNDERFIT]
+              precision    recall  f1-score   support
+
+        Thấp     0.7081    0.7649    0.7354      3730
+  Trung bình     0.6014    0.2515    0.3547      3725
+         Cao     0.5774    0.8669    0.6931      3726
+
+    accuracy                         0.6279     11181
+   macro avg     0.6290    0.6278    0.5944     11181
+weighted avg     0.6290    0.6279    0.5945     11181
