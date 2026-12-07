@@ -1,0 +1,28 @@
+GaussianNB | Train 60% / Test 40% | Dữ liệu: Giảm chiều PCA
+Số dòng train: 9583; số dòng test: 6390; số đặc trưng: 134
+Thời gian huấn luyện (giây): 0.017378
+Thời gian dự đoán test (giây): 0.010471
+Train Accuracy: 0.548471 | Test Accuracy: 0.532707 | Chênh lệch (Train - Test): +0.015764
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TEST]
+              precision    recall  f1-score   support
+
+        Thấp     0.6734    0.4826    0.5623      2132
+  Trung bình     0.5302    0.3546    0.4250      2129
+         Cao     0.4712    0.7609    0.5820      2129
+
+    accuracy                         0.5327      6390
+   macro avg     0.5583    0.5327    0.5231      6390
+weighted avg     0.5583    0.5327    0.5231      6390
+
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TRAIN - KIỂM TRA OVERFIT / UNDERFIT]
+              precision    recall  f1-score   support
+
+        Thấp     0.6881    0.5116    0.5869      3196
+  Trung bình     0.5413    0.3674    0.4377      3193
+         Cao     0.4857    0.7664    0.5946      3194
+
+    accuracy                         0.5485      9583
+   macro avg     0.5717    0.5485    0.5397      9583
+weighted avg     0.5717    0.5485    0.5397      9583
