@@ -1,0 +1,326 @@
+{
+  "6:4_PCA": {
+    "phuong_phap": "PCA",
+    "confusion_matrix": [
+      [
+        1706,
+        371,
+        55
+      ],
+      [
+        421,
+        1272,
+        436
+      ],
+      [
+        76,
+        388,
+        1665
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7743985474353154,
+        "recall": 0.800187617260788,
+        "f1-score": 0.7870818915801615,
+        "support": 2132.0
+      },
+      "Trung binh": {
+        "precision": 0.6262924667651403,
+        "recall": 0.5974635979333021,
+        "f1-score": 0.6115384615384616,
+        "support": 2129.0
+      },
+      "Cao": {
+        "precision": 0.7722634508348795,
+        "recall": 0.7820573038985439,
+        "f1-score": 0.7771295215869312,
+        "support": 2129.0
+      },
+      "accuracy": 0.72660406885759,
+      "macro avg": {
+        "precision": 0.7243181550117783,
+        "recall": 0.7265695063642114,
+        "f1-score": 0.7252499582351847,
+        "support": 6390.0
+      },
+      "weighted avg": {
+        "precision": 0.724341666933104,
+        "recall": 0.72660406885759,
+        "f1-score": 0.7252789873118725,
+        "support": 6390.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7744    0.8002    0.7871      2132\n  Trung binh     0.6263    0.5975    0.6115      2129\n         Cao     0.7723    0.7821    0.7771      2129\n\n    accuracy                         0.7266      6390\n   macro avg     0.7243    0.7266    0.7252      6390\nweighted avg     0.7243    0.7266    0.7253      6390\n"
+  },
+  "7:3_PCA": {
+    "phuong_phap": "PCA",
+    "confusion_matrix": [
+      [
+        1288,
+        267,
+        43
+      ],
+      [
+        320,
+        966,
+        311
+      ],
+      [
+        54,
+        301,
+        1242
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7749699157641395,
+        "recall": 0.8060075093867334,
+        "f1-score": 0.7901840490797546,
+        "support": 1598.0
+      },
+      "Trung binh": {
+        "precision": 0.6297262059973925,
+        "recall": 0.6048841577958672,
+        "f1-score": 0.617055253912488,
+        "support": 1597.0
+      },
+      "Cao": {
+        "precision": 0.7781954887218046,
+        "recall": 0.7777082028804008,
+        "f1-score": 0.777951769495772,
+        "support": 1597.0
+      },
+      "accuracy": 0.7295492487479132,
+      "macro avg": {
+        "precision": 0.7276305368277788,
+        "recall": 0.7295332900210004,
+        "f1-score": 0.7283970241626715,
+        "support": 4792.0
+      },
+      "weighted avg": {
+        "precision": 0.7276404156631162,
+        "recall": 0.7295492487479132,
+        "f1-score": 0.7284099179491734,
+        "support": 4792.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7750    0.8060    0.7902      1598\n  Trung binh     0.6297    0.6049    0.6171      1597\n         Cao     0.7782    0.7777    0.7780      1597\n\n    accuracy                         0.7295      4792\n   macro avg     0.7276    0.7295    0.7284      4792\nweighted avg     0.7276    0.7295    0.7284      4792\n"
+  },
+  "8:2_PCA": {
+    "phuong_phap": "PCA",
+    "confusion_matrix": [
+      [
+        858,
+        179,
+        29
+      ],
+      [
+        211,
+        649,
+        204
+      ],
+      [
+        37,
+        201,
+        827
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7757685352622061,
+        "recall": 0.8048780487804879,
+        "f1-score": 0.7900552486187845,
+        "support": 1066.0
+      },
+      "Trung binh": {
+        "precision": 0.630709426627794,
+        "recall": 0.6099624060150376,
+        "f1-score": 0.6201624462494028,
+        "support": 1064.0
+      },
+      "Cao": {
+        "precision": 0.780188679245283,
+        "recall": 0.7765258215962442,
+        "f1-score": 0.7783529411764706,
+        "support": 1065.0
+      },
+      "accuracy": 0.7305164319248826,
+      "macro avg": {
+        "precision": 0.7288888803784278,
+        "recall": 0.7304554254639233,
+        "f1-score": 0.7295235453482193,
+        "support": 3195.0
+      },
+      "weighted avg": {
+        "precision": 0.7289342822903633,
+        "recall": 0.7305164319248826,
+        "f1-score": 0.7295767199342503,
+        "support": 3195.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7758    0.8049    0.7901      1066\n  Trung binh     0.6307    0.6100    0.6202      1064\n         Cao     0.7802    0.7765    0.7784      1065\n\n    accuracy                         0.7305      3195\n   macro avg     0.7289    0.7305    0.7295      3195\nweighted avg     0.7289    0.7305    0.7296      3195\n"
+  },
+  "6:4_LDA": {
+    "phuong_phap": "LDA",
+    "confusion_matrix": [
+      [
+        1697,
+        396,
+        39
+      ],
+      [
+        439,
+        1276,
+        414
+      ],
+      [
+        76,
+        415,
+        1638
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7671790235081374,
+        "recall": 0.7959662288930581,
+        "f1-score": 0.7813075506445673,
+        "support": 2132.0
+      },
+      "Trung binh": {
+        "precision": 0.6114039290848108,
+        "recall": 0.5993424142790043,
+        "f1-score": 0.6053130929791272,
+        "support": 2129.0
+      },
+      "Cao": {
+        "precision": 0.7833572453371592,
+        "recall": 0.769375293565054,
+        "f1-score": 0.776303317535545,
+        "support": 2129.0
+      },
+      "accuracy": 0.7215962441314554,
+      "macro avg": {
+        "precision": 0.7206467326433691,
+        "recall": 0.7215613122457055,
+        "f1-score": 0.7209746537197464,
+        "support": 6390.0
+      },
+      "weighted avg": {
+        "precision": 0.7206685787893151,
+        "recall": 0.7215962441314554,
+        "f1-score": 0.721002979023467,
+        "support": 6390.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7672    0.7960    0.7813      2132\n  Trung binh     0.6114    0.5993    0.6053      2129\n         Cao     0.7834    0.7694    0.7763      2129\n\n    accuracy                         0.7216      6390\n   macro avg     0.7206    0.7216    0.7210      6390\nweighted avg     0.7207    0.7216    0.7210      6390\n"
+  },
+  "7:3_LDA": {
+    "phuong_phap": "LDA",
+    "confusion_matrix": [
+      [
+        1279,
+        292,
+        27
+      ],
+      [
+        324,
+        979,
+        294
+      ],
+      [
+        57,
+        314,
+        1226
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7704819277108433,
+        "recall": 0.8003754693366708,
+        "f1-score": 0.7851442602823818,
+        "support": 1598.0
+      },
+      "Trung binh": {
+        "precision": 0.6176656151419558,
+        "recall": 0.6130244207889793,
+        "f1-score": 0.6153362664990571,
+        "support": 1597.0
+      },
+      "Cao": {
+        "precision": 0.7925016160310278,
+        "recall": 0.7676894176581089,
+        "f1-score": 0.7798982188295165,
+        "support": 1597.0
+      },
+      "accuracy": 0.7270450751252087,
+      "macro avg": {
+        "precision": 0.7268830529612756,
+        "recall": 0.727029769261253,
+        "f1-score": 0.7267929152036517,
+        "support": 4792.0
+      },
+      "weighted avg": {
+        "precision": 0.7268921512239529,
+        "recall": 0.7270450751252087,
+        "f1-score": 0.7268050920285848,
+        "support": 4792.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7705    0.8004    0.7851      1598\n  Trung binh     0.6177    0.6130    0.6153      1597\n         Cao     0.7925    0.7677    0.7799      1597\n\n    accuracy                         0.7270      4792\n   macro avg     0.7269    0.7270    0.7268      4792\nweighted avg     0.7269    0.7270    0.7268      4792\n"
+  },
+  "8:2_LDA": {
+    "phuong_phap": "LDA",
+    "confusion_matrix": [
+      [
+        856,
+        188,
+        22
+      ],
+      [
+        218,
+        649,
+        197
+      ],
+      [
+        41,
+        212,
+        812
+      ]
+    ],
+    "classification_report": {
+      "Thap": {
+        "precision": 0.7677130044843049,
+        "recall": 0.8030018761726079,
+        "f1-score": 0.7849610270518111,
+        "support": 1066.0
+      },
+      "Trung binh": {
+        "precision": 0.6186844613918017,
+        "recall": 0.6099624060150376,
+        "f1-score": 0.6142924751538098,
+        "support": 1064.0
+      },
+      "Cao": {
+        "precision": 0.7875848690591658,
+        "recall": 0.7624413145539906,
+        "f1-score": 0.7748091603053435,
+        "support": 1065.0
+      },
+      "accuracy": 0.7251956181533646,
+      "macro avg": {
+        "precision": 0.7246607783117575,
+        "recall": 0.7251351989138787,
+        "f1-score": 0.7246875541703215,
+        "support": 3195.0
+      },
+      "weighted avg": {
+        "precision": 0.7247074226131949,
+        "recall": 0.7251956181533646,
+        "f1-score": 0.724740971557457,
+        "support": 3195.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        Thap     0.7677    0.8030    0.7850      1066\n  Trung binh     0.6187    0.6100    0.6143      1064\n         Cao     0.7876    0.7624    0.7748      1065\n\n    accuracy                         0.7252      3195\n   macro avg     0.7247    0.7251    0.7247      3195\nweighted avg     0.7247    0.7252    0.7247      3195\n"
+  }
+}
