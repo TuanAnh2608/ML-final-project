@@ -1,0 +1,9 @@
+Classifier: sklearn.naive_bayes.GaussianNB
+Parameters: priors=None, var_smoothing=1e-9 (scikit-learn defaults)
+Classifier random_state: not applicable; GaussianNB is deterministic.
+Input splits: existing CSV files across 60:40, 70:30, 80:20.
+Feature variants evaluated: scaled (StandardScaler baseline), pca, lda.
+Overfit/Underfit check: evaluated on both X_train and X_test (see overfit_check_summary.csv).
+Test-set tuning: none.
+Python: 3.13.14
+scikit-learn: 1.9.1
