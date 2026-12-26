@@ -1,0 +1,125 @@
+{
+  "total_features": 170,
+  "pca_components_for_90_pct": 93,
+  "pca_components_for_95_pct": 114,
+  "pca_top6_variance_ratio": {
+    "PC1": 0.11192,
+    "PC2": 0.08199,
+    "PC3": 0.04565,
+    "PC4": 0.03927,
+    "PC5": 0.03584,
+    "PC6": 0.02657
+  },
+  "pca_top6_stats": {
+    "mean": {
+      "PC1": -0.0,
+      "PC2": 0.0,
+      "PC3": -0.0,
+      "PC4": -0.0,
+      "PC5": -0.0,
+      "PC6": 0.0
+    },
+    "std": {
+      "PC1": 1.6889,
+      "PC2": 1.4456,
+      "PC3": 1.0787,
+      "PC4": 1.0005,
+      "PC5": 0.9557,
+      "PC6": 0.823
+    },
+    "min": {
+      "PC1": -3.137,
+      "PC2": -3.4071,
+      "PC3": -2.8107,
+      "PC4": -2.4609,
+      "PC5": -2.312,
+      "PC6": -2.9508
+    },
+    "50%": {
+      "PC1": -0.3671,
+      "PC2": -0.015,
+      "PC3": -0.1505,
+      "PC4": -0.2029,
+      "PC5": -0.119,
+      "PC6": 0.0103
+    },
+    "max": {
+      "PC1": 7.0175,
+      "PC2": 5.4568,
+      "PC3": 4.3126,
+      "PC4": 2.9264,
+      "PC5": 6.2797,
+      "PC6": 3.2308
+    }
+  },
+  "pca_top5_contributing_features": {
+    "PC1": {
+      "WorkExp": 0.56277,
+      "YearsCode": 0.55128,
+      "Age": 0.54772,
+      "ToolCountWork": 0.08887,
+      "OrgSize": 0.08151
+    },
+    "PC2": {
+      "ToolCountWork": 0.22464,
+      "Plat_npm": 0.22361,
+      "Plat_Docker": 0.20882,
+      "Plat_JS_Modern_Build": 0.19594,
+      "Lang_TypeScript": 0.1791
+    },
+    "PC3": {
+      "OrgSize": 0.80088,
+      "ToolCountWork": 0.3497,
+      "DevType_Full_stack": -0.11282,
+      "Office_Jira_Confluence": 0.10586,
+      "Lang_Python": 0.10187
+    },
+    "PC4": {
+      "OS_Windows": 0.33671,
+      "Lang_CSharp": 0.31906,
+      "DB_SQL_Enterprise": 0.3025,
+      "IDE_VisualStudio": 0.28408,
+      "Web_DotNet": 0.27134
+    },
+    "PC5": {
+      "ToolCountWork": 0.87104,
+      "OrgSize": -0.3685,
+      "Office_Jira_Confluence": -0.08771,
+      "PurchaseInfluence_No": -0.08687,
+      "Age": -0.072
+    },
+    "PC6": {
+      "OrgSize": 0.26879,
+      "Lang_Python": -0.24458,
+      "ToolCountWork": 0.20498,
+      "Web_React": 0.19943,
+      "Plat_Pip_Python": -0.1961
+    }
+  },
+  "lda_variance_ratio": {
+    "LD1": 0.89137,
+    "LD2": 0.10863
+  },
+  "lda_stats": {
+    "mean": {
+      "LD1": 0.0,
+      "LD2": 0.0
+    },
+    "std": {
+      "LD1": 1.5976,
+      "LD2": 1.0905
+    },
+    "min": {
+      "LD1": -4.0341,
+      "LD2": -3.4465
+    },
+    "50%": {
+      "LD1": -0.0618,
+      "LD2": 0.1736
+    },
+    "max": {
+      "LD1": 4.7612,
+      "LD2": 2.7069
+    }
+  }
+}

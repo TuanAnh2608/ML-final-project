@@ -514,76 +514,190 @@ def lang_to_col_name(lang: str) -> str:
     ).replace("+", "p").replace(" ", "_")
 
 
+def _interpret_cramers_v(v: float | None) -> str:
+    if v is None:
+        return "N/A"
+    if v < 0.10:
+        return "rất nhỏ (negligible)"
+    if v < 0.30:
+        return "nhỏ (small)"
+    if v < 0.50:
+        return "trung bình (medium)"
+    return "lớn (large)"
+
+
+def _interpret_ks(stat: float | None) -> str:
+    if stat is None:
+        return "N/A"
+    if stat < 0.10:
+        return "rất nhỏ (negligible)"
+    if stat < 0.20:
+        return "nhỏ (small)"
+    if stat < 0.35:
+        return "trung bình (medium)"
+    return "lớn (large)"
+
+
+def _compute_chi2_block(
+    r_vals: pd.Series,
+    e_vals: pd.Series,
+    base_vals: pd.Series,
+) -> dict[str, float | int | str | bool] | None:
+    """Tính Chi-square, tần số kỳ vọng, Cramér's V và chênh lệch tỷ lệ lớn nhất."""
+    if len(r_vals) == 0 or len(e_vals) == 0:
+        return None
+
+    freq = base_vals.value_counts(normalize=True)
+    keep_cats = set(freq[freq >= 0.01].index)
+    r_grp = r_vals.where(r_vals.isin(keep_cats), "Other")
+    e_grp = e_vals.where(e_vals.isin(keep_cats), "Other")
+
+    ct = pd.DataFrame(
+        {
+            "retained": r_grp.value_counts(),
+            "excluded": e_grp.value_counts(),
+        }
+    ).fillna(0)
+
+    if ct.shape[0] < 2 or not (ct.sum(axis=0) > 0).all():
+        return None
+
+    chi2, p_val, dof, expected = chi2_contingency(ct)
+    n_total = float(ct.to_numpy().sum())
+    min_dim = min(ct.shape) - 1
+    cramers_v = float(np.sqrt(chi2 / (n_total * min_dim))) if min_dim > 0 else 0.0
+
+    # Kiểm tra điều kiện tần số kỳ vọng
+    min_expected = float(expected.min())
+    n_cells = int(expected.size)
+    n_lt_1 = int((expected < 1).sum())
+    n_lt_5 = int((expected < 5).sum())
+    pct_lt_5 = float(n_lt_5 / n_cells) if n_cells > 0 else 0.0
+    assumption_ok = (n_lt_1 == 0) and (pct_lt_5 <= 0.20)
+
+    # Chênh lệch tỷ lệ lớn nhất giữa tập giữ lại và tập bị loại
+    r_prop = ct["retained"] / ct["retained"].sum()
+    e_prop = ct["excluded"] / ct["excluded"].sum()
+    abs_diff = (r_prop - e_prop).abs()
+    max_diff_cat = str(abs_diff.idxmax())
+    max_diff = float(abs_diff.max())
+
+    return {
+        "n_retained": int(ct["retained"].sum()),
+        "n_excluded": int(ct["excluded"].sum()),
+        "chi2": float(chi2),
+        "p_value": float(p_val),
+        "dof": int(dof),
+        "cramers_v": cramers_v,
+        "v_level": _interpret_cramers_v(cramers_v),
+        "min_expected": min_expected,
+        "cells_lt_1": n_lt_1,
+        "cells_lt_5": n_lt_5,
+        "pct_cells_lt_5": pct_lt_5,
+        "chi2_assumption_ok": assumption_ok,
+        "max_prop_diff": max_diff,
+        "max_prop_diff_category": max_diff_cat,
+        "retained_prop_at_max": float(r_prop.loc[max_diff_cat]),
+        "excluded_prop_at_max": float(e_prop.loc[max_diff_cat]),
+    }
+
+
 def run_representativeness_check(
-    df_raw: pd.DataFrame, retained_index: pd.Index
-) -> dict[str, dict[str, float | str]]:
-    retained = df_raw.loc[retained_index]
-    excluded = df_raw.drop(index=retained_index)
-    report: dict[str, dict[str, float | str]] = {}
+    df_base: pd.DataFrame,
+    retained_index: pd.Index,
+) -> dict[str, dict[str, object]]:
+    """
+    Kiểm định tính đại diện giữa tập GIỮ LẠI và tập BỊ LOẠI
+    so với tập nền đã lọc đúng đối tượng mục tiêu và lương hợp lệ (sau bước 7).
+    Kết luận dựa vào độ lớn hiệu ứng (Cramér's V, KS stat, max_prop_diff), không dựa vào p-value.
+    """
+    retained = df_base.loc[retained_index]
+    excluded = df_base.drop(index=retained_index)
+    report: dict[str, dict[str, object]] = {}
 
     print("\n=== KIỂM ĐỊNH TÍNH ĐẠI DIỆN (TẬP GIỮ LẠI vs TẬP BỊ LOẠI) ===")
     print(
-        f"Tổng gốc: {len(df_raw):,} | Giữ lại: {len(retained):,} ({len(retained) / len(df_raw):.1%}) "
-        f"| Loại: {len(excluded):,}"
+        f"Tập nền (đúng đối tượng, chưa lọc lương): {len(df_base):,} | "
+        f"Giữ lại: {len(retained):,} ({len(retained) / len(df_base):.1%}) | "
+        f"Bị loại: {len(excluded):,} ({len(excluded) / len(df_base):.1%})"
     )
 
+    if len(excluded) == 0:
+        print("Không có dòng nào bị loại ở bước 8-9, bỏ qua kiểm định.")
+        return report
+
+    # 1. Biến phân loại: Chi-square + tần số kỳ vọng + V (có & bỏ Missing) + max_prop_diff
     cat_cols = [
         c
         for c in ["Country", "Age", "EdLevel", "DevType", "OrgSize"]
-        if c in df_raw.columns
+        if c in df_base.columns
     ]
     for col in cat_cols:
-        r_vals = retained[col].fillna("Missing").astype(str)
-        e_vals = excluded[col].fillna("Missing").astype(str)
-        freq = df_raw[col].fillna("Missing").astype(str).value_counts(normalize=True)
-        keep_cats = set(freq[freq >= 0.01].index)
-        r_grp = r_vals.where(r_vals.isin(keep_cats), "Other")
-        e_grp = e_vals.where(e_vals.isin(keep_cats), "Other")
+        with_missing = _compute_chi2_block(
+            retained[col].fillna("Missing").astype(str),
+            excluded[col].fillna("Missing").astype(str),
+            df_base[col].fillna("Missing").astype(str),
+        )
+        no_missing = _compute_chi2_block(
+            retained[col].dropna().astype(str),
+            excluded[col].dropna().astype(str),
+            df_base[col].dropna().astype(str),
+        )
 
-        ct = pd.DataFrame(
-            {
-                "retained": r_grp.value_counts(),
-                "excluded": e_grp.value_counts(),
-            }
-        ).fillna(0)
-        if ct.shape[0] >= 2 and (ct.sum(axis=0) > 0).all():
-            chi2, p_val, dof, _ = chi2_contingency(ct)
-            n_total = ct.to_numpy().sum()
-            min_dim = min(ct.shape) - 1
-            cramers_v = (
-                float(np.sqrt(chi2 / (n_total * min_dim))) if min_dim > 0 else 0.0
-            )
-            report[col] = {
-                "test": "chi2",
-                "statistic": float(chi2),
-                "p_value": float(p_val),
-                "dof": int(dof),
-                "cramers_v": cramers_v,
-            }
+        report[col] = {
+            "test": "chi2",
+            "with_missing": with_missing,
+            "without_missing": no_missing,
+        }
+
+        if with_missing is not None:
+            ok_tag = "OK" if with_missing["chi2_assumption_ok"] else "WARN"
             print(
-                f"- {col:<10} | Chi2 = {chi2:10.1f} | p = {p_val:.3e} | Cramér's V = {cramers_v:.3f}"
+                f"- {col:<10} [có Missing] | "
+                f"V={with_missing['cramers_v']:.3f} ({with_missing['v_level']}) | "
+                f"maxΔp={with_missing['max_prop_diff']:.1%} ({with_missing['max_prop_diff_category']}) | "
+                f"minE={with_missing['min_expected']:.1f}, <5: {with_missing['pct_cells_lt_5']:.1%} [{ok_tag}] | "
+                f"p={with_missing['p_value']:.3e}"
+            )
+        if no_missing is not None:
+            ok_tag = "OK" if no_missing["chi2_assumption_ok"] else "WARN"
+            print(
+                f"  {'':<10} [bỏ Missing] | "
+                f"V={no_missing['cramers_v']:.3f} ({no_missing['v_level']}) | "
+                f"maxΔp={no_missing['max_prop_diff']:.1%} ({no_missing['max_prop_diff_category']}) | "
+                f"minE={no_missing['min_expected']:.1f}, <5: {no_missing['pct_cells_lt_5']:.1%} [{ok_tag}] | "
+                f"p={no_missing['p_value']:.3e}"
             )
 
-    for col in [c for c in ["YearsCode", "WorkExp"] if c in df_raw.columns]:
+    # 2. Biến số: KS test
+    for col in [c for c in ["YearsCode", "WorkExp"] if c in df_base.columns]:
         r_num = parse_years(retained[col]).dropna()
         e_num = parse_years(excluded[col]).dropna()
         if len(r_num) > 0 and len(e_num) > 0:
             stat, p_val = ks_2samp(r_num, e_num)
+            ks_val = float(stat)
+            ks_level = _interpret_ks(ks_val)
             report[col] = {
                 "test": "ks_2samp",
-                "statistic": float(stat),
+                "statistic": ks_val,
+                "ks_level": ks_level,
                 "p_value": float(p_val),
+                "n_retained": len(r_num),
+                "n_excluded": len(e_num),
                 "retained_median": float(r_num.median()),
                 "excluded_median": float(e_num.median()),
             }
             print(
-                f"- {col:<10} | KS   = {stat:10.3f} | p = {p_val:.3e} "
-                f"| Median giữ={r_num.median():.1f}, loại={e_num.median():.1f}"
+                f"- {col:<10} [KS]         | "
+                f"KS={ks_val:.3f} ({ks_level}) | "
+                f"Median giữ={r_num.median():.1f}, loại={e_num.median():.1f} | "
+                f"n_loại={len(e_num):,} | p={p_val:.3e}"
             )
 
     print(
-        "Lưu ý: Với N lớn, p-value rất dễ nhỏ hơn 0.05; cần đánh giá kèm Cramér's V / KS stat\n"
-        "và đóng khung rõ phạm vi bài toán trong báo cáo (chỉ kết luận trên nhóm dev thỏa tiêu chí lọc)."
+        "Kết luận: Đánh giá tính đại diện dựa vào độ lớn hiệu ứng (Cramér's V, KS stat, maxΔp),\n"
+        "KHÔNG dựa vào p-value (vì N lớn nên p gần như luôn rất nhỏ dù chênh lệch thực tế không đáng kể).\n"
+        "Nếu cột nào ghi [WARN], cần lưu ý điều kiện tần số kỳ vọng Chi-square chưa đạt (minE < 1 hoặc >20% ô < 5)."
     )
     return report
 
@@ -838,7 +952,16 @@ def main() -> None:
     df["Industry"] = df["Industry"].map(INDUSTRY_MAP).fillna("Other")
     df["AISelect"] = df["AISelect"].map(AI_SELECT_MAP).fillna("Unknown")
 
-    rep_report = run_representativeness_check(df_raw, df.index)
+    emp = df_raw["Employment"].fillna("").astype(str)
+    base = df_raw[
+        (df_raw["MainBranch"] == "I am a developer by profession")
+        & emp.str.contains("Employed")
+        & ~emp.str.contains("Student")
+        & (df_raw["OrgSize"] != "Just me - I am a freelancer, sole proprietor, etc.")
+        & ~df_raw["DevType"].isin(DEVTYPE_DROP_VALUES)
+    ]
+
+    rep_report = run_representativeness_check(base, df.index)
 
     print("\n=== PHỄU LỌC DỮ LIỆU (GIAI ĐOẠN A) ===")
     for step_name, count in funnel.items():

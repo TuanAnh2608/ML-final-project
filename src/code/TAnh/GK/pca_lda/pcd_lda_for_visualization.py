@@ -14,8 +14,8 @@ from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
 
 # Cấu hình đường dẫn (lấy tỷ lệ 70/30 làm tập chuẩn để trực quan hóa báo cáo)
-RATIO_DIR = Path("./src/datasets/7030")
-OUT_FIG_DIR = Path("./src/reports/figures_dim_reduction")
+RATIO_DIR = Path("./src/datasets/v2_7030")
+OUT_FIG_DIR = Path("./src/reports/CK/figures_dim_reduction")
 OUT_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 LABEL_NAMES = {0: "Low", 1: "Medium", 2: "High"}
@@ -24,8 +24,8 @@ PALETTE = {"Low": "#3498db", "Medium": "#f39c12", "High": "#e74c3c"}
 
 def main() -> None:
     # 1. Đọc dữ liệu đã qua StandardScaler và nhãn tương ứng
-    X_train_scaled = pd.read_csv(RATIO_DIR / "X_train70_scaled.csv")
-    y_train = pd.read_csv(RATIO_DIR / "y_train70.csv").values.ravel()
+    X_train_scaled = pd.read_csv(RATIO_DIR / "X_train_70_scaled.csv")
+    y_train = pd.read_csv(RATIO_DIR / "y_train_70.csv").values.ravel()
     y_labels = pd.Series(y_train).map(LABEL_NAMES)
     feature_names = X_train_scaled.columns.tolist()
 
