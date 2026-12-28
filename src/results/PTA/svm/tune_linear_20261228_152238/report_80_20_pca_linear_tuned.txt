@@ -1,0 +1,21 @@
+[TEST]
+              precision    recall  f1-score   support
+
+        Thấp     0.6962    0.7425    0.7186      1099
+  Trung bình     0.5445    0.5703    0.5571      1052
+         Cao     0.7994    0.7062    0.7499      1055
+
+    accuracy                         0.6740      3206
+   macro avg     0.6800    0.6730    0.6752      3206
+weighted avg     0.6804    0.6740    0.6759      3206
+
+[TRAIN]
+              precision    recall  f1-score   support
+
+        Thấp     0.7066    0.7426    0.7242      4274
+  Trung bình     0.5559    0.5923    0.5735      4290
+         Cao     0.7725    0.6820    0.7245      4258
+
+    accuracy                         0.6722     12822
+   macro avg     0.6783    0.6723    0.6740     12822
+weighted avg     0.6781    0.6722    0.6739     12822

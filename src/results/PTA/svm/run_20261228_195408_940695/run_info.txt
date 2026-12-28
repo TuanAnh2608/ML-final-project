@@ -1,0 +1,7 @@
+Classifier: sklearn.svm.SVC (kernels: ['linear', 'rbf'])
+Parameters: {'linear': {'scaled': {'C': 1.0, 'cache_size': 1000}, 'pca': {'C': 1.0, 'cache_size': 1000}, 'lda': {'C': 1.0, 'cache_size': 1000}}, 'rbf': {'scaled': {'C': 3.0, 'gamma': 0.008, 'cache_size': 1000}, 'pca': {'C': 0.5, 'gamma': 0.02, 'cache_size': 1000}, 'lda': {'C': 1.0, 'gamma': 'scale', 'cache_size': 1000}}}
+Input splits: ['v2_6040', 'v2_7030', 'v2_8020']
+Feature variants evaluated: scaled, pca, lda.
+Test-set tuning: none.
+Python: 3.13.14
+scikit-learn: 1.9.1

@@ -1,0 +1,30 @@
+SVM Kernel (linear) | Train 70% / Test 30% | Dữ liệu: Giảm chiều PCA
+C: 1.0 | gamma: không dùng (linear)
+Số dòng train: 11219; số dòng test: 4809; số đặc trưng: 114
+Số support vector: 7762
+Thời gian huấn luyện (giây): 17.683454
+Thời gian dự đoán test (giây): 5.145381
+Train Accuracy: 0.673233 | Test Accuracy: 0.658765 | Chênh lệch (Train - Test): +0.014468
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TEST]
+              precision    recall  f1-score   support
+
+        Thấp     0.7055    0.7370    0.7209      1677
+  Trung bình     0.5304    0.5367    0.5335      1595
+         Cao     0.7457    0.7001    0.7221      1537
+
+    accuracy                         0.6588      4809
+   macro avg     0.6605    0.6579    0.6589      4809
+weighted avg     0.6602    0.6588    0.6591      4809
+
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TRAIN]
+              precision    recall  f1-score   support
+
+        Thấp     0.7067    0.7463    0.7260      3765
+  Trung bình     0.5640    0.5778    0.5708      3759
+         Cao     0.7580    0.6958    0.7256      3695
+
+    accuracy                         0.6732     11219
+   macro avg     0.6762    0.6733    0.6741     11219
+weighted avg     0.6758    0.6732    0.6739     11219

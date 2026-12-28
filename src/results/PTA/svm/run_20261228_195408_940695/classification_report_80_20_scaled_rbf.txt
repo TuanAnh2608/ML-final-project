@@ -1,0 +1,30 @@
+SVM Kernel (rbf) | Train 80% / Test 20% | Dữ liệu: Dữ liệu gốc (đã chuẩn hóa)
+C: 3.0 | gamma setting: 0.008 | gamma thực tế: 0.008
+Số dòng train: 12822; số dòng test: 3206; số đặc trưng: 170
+Số support vector: 8566
+Thời gian huấn luyện (giây): 17.860986
+Thời gian dự đoán test (giây): 69.532720
+Train Accuracy: 0.781079 | Test Accuracy: 0.739551 | Chênh lệch (Train - Test): +0.041529
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TEST]
+              precision    recall  f1-score   support
+
+        Thấp     0.7780    0.7843    0.7812      1099
+  Trung bình     0.6165    0.6740    0.6440      1052
+         Cao     0.8439    0.7583    0.7988      1055
+
+    accuracy                         0.7396      3206
+   macro avg     0.7461    0.7389    0.7413      3206
+weighted avg     0.7467    0.7396    0.7419      3206
+
+======================================================================
+[ĐÁNH GIÁ TRÊN TẬP TRAIN]
+              precision    recall  f1-score   support
+
+        Thấp     0.8130    0.8278    0.8203      4274
+  Trung bình     0.6874    0.7329    0.7094      4290
+         Cao     0.8555    0.7828    0.8175      4258
+
+    accuracy                         0.7811     12822
+   macro avg     0.7853    0.7811    0.7824     12822
+weighted avg     0.7851    0.7811    0.7823     12822

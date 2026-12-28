@@ -608,7 +608,7 @@ def run_representativeness_check(
 ) -> dict[str, dict[str, object]]:
     """
     Kiểm định tính đại diện giữa tập GIỮ LẠI và tập BỊ LOẠI
-    so với tập nền đã lọc đúng đối tượng mục tiêu và lương hợp lệ (sau bước 7).
+    so với tập nền đã lọc đúng đối tượng mục tiêu và chưa lọc lương.
     Kết luận dựa vào độ lớn hiệu ứng (Cramér's V, KS stat, max_prop_diff), không dựa vào p-value.
     """
     retained = df_base.loc[retained_index]
